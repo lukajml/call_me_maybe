@@ -18,16 +18,6 @@
 
 # Resources
 
-Constrain decoding :
-
-https://medium.com/@albersj66/part-6-implementing-constrained-decoding-for-phi-3-vision-2c72a1be6a17
-https://dev.to/nareshnishad/day-40-constrained-decoding-with-llms-4368
-https://www.aidancooper.co.uk/constrained-decoding/
-https://medium.com/@hallilseddik/this-project-was-developed-as-part-of-the-42-curriculum-call-me-maybe-project-cbc6c47095b3
-https://github.com/mirr-x/42-call_me_maybe
-https://github.com/multitudes/Call-Me-Maybe/blob/dev/src/utils.py
-https://github.com/ayfadli/Call-Me-Maybe/blob/main/src/vocab_parser.py
-
 
 # Notes
 
