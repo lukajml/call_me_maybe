@@ -6,6 +6,12 @@
 
 # Algorithm explanation
 
+`A token`, is the basic unit of text that a LLMs reads and generate. It can be a word, a part of a word, a punctuation, or even a space. LLMs don't read raw letters or words, a tokenizer chops the natural text into tokens and turns each piece into a number (token ID) that the model can do maths on.
+
+`Logits`, are the raw unnormalized scores a LLM assigns to every possible next token in its vocabulary before turning them into probabilities.
+
+`Constrained decoding`, is a LLM technique that restrict invalid next tokens at each generation step so the output always follows a strict rule, such as JSON Schema, regex or grammar.
+
 # Design decisions
 
 # Performance analysis
