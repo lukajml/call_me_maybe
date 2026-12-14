@@ -1,31 +1,33 @@
+
 import json
-from typing import Dict, List
-from pydantic import BaseModel, model_validator, Field
+
+from pydantic import BaseModel, Field, field_validator
+
 
 class FunctionDefError(Exception):
 	""" Function definition error. """
-	pass
+
 
 class FunctionDefinition(BaseModel):
 	""" Function definition exemple with pyantic. """
-	name: str = Field(min_lenght=1)
+	name: str = Field(min_length=1)
 	description: str
-	parameters: Dict[str, Dict[str, str]]
-	returns: Dict[str, str]
+	parameters: dict[str, dict[str, str]]
+	returns: dict[str, str]
 	full_defintion: str
 
-	@model_validator(mode='after')
-	def validation(self) -> FunctionDefinition:
+	@field_validator("parameter", mode='after')
+	def validation(self, params: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
 		""" Validate data after first verifications. """
-		for key in self.parameters.keys():
-			if 'type' not in self.parameters[key].keys():
-				raise FunctionDefError('Unsupported argument type '
-									   f'for parameter {key} in '
-									   f'function {self.name}')
-		return self
+		for key in params.keys():
+			if list(params[key].keys()) != ['type']:
+				raise FunctionDefError(
+					f'Unsupported argument type for parameter {key} in function {self.name}')
+		return params
+		#make the dict a tuple, to iterate on it to loop right, have a current_param, mode=before, when current_param == len(param) we looped successfully
 
 def get_functions_definition(
-		function_definition_path: str) -> List[FunctionDefinition]:
+		function_definition_path: str) -> list[FunctionDefinition]:
 	""" Load the functions definition file as a list of dicts. """
 	try:
 		with open(function_definition_path, 'r') as file:
