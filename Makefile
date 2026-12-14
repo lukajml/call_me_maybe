@@ -19,7 +19,7 @@ clean:
 	find . -name '.mypy_cache' -exec rm -rf {} +
 
 fclean:
-	rm -r $(VENV_PATH)
+	rm -r .venv
 
 lint:
 	VIRTUAL_ENV=$(VENV_PATH) \
