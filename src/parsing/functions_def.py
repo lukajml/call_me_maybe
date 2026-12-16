@@ -49,7 +49,7 @@ def get_functions_definition(
 	except FileNotFoundError:
 		raise FunctionDefError('Function definition file not found.')
 	except ValidationError:
-		raise FunctionDefError('Unsupported argument type for parameter')
+		raise FunctionDefError('Unsupported argument type for parameter.')
 	except json.JSONDecodeError:
 		raise FunctionDefError('Function definition file contains invalid JSON.')
 	except PermissionError:
