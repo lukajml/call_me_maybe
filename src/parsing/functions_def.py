@@ -1,7 +1,7 @@
 
 import json
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 
 class FunctionDefError(Exception):
@@ -14,15 +14,16 @@ class FunctionDefinition(BaseModel):
 	description: str
 	parameters: dict[str, dict[str, str]]
 	returns: dict[str, str]
-	full_defintion: str
+	full_definition: str
 
-	@field_validator("parameter", mode='after')
-	def validation(self, params: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
+	@field_validator('parameters', mode='before')
+	@staticmethod
+	def validation(params: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
 		""" Validate data after first verifications. """
 		for key in params.keys():
 			if list(params[key].keys()) != ['type']:
 				raise FunctionDefError(
-					f'Unsupported argument type for parameter {key} in function {self.name}')
+					f'Unsupported argument type for parameter {key}')
 		return params
 		#make the dict a tuple, to iterate on it to loop right, have a current_param, mode=before, when current_param == len(param) we looped successfully
 
@@ -33,7 +34,7 @@ def get_functions_definition(
 		with open(function_definition_path, 'r') as file:
 			data = json.load(file)
 		if (len(data) == 0):
-			raise FunctionDefError('No fucntion found in functions definition file.')
+			raise FunctionDefError('No function found in functions definition file.')
 
 		function_list = []
 		for function in data:
@@ -42,11 +43,13 @@ def get_functions_definition(
 				description=function['description'],
 				parameters=function['parameters'],
 				returns=function['returns'],
-				full_defintion=str(function)
+				full_definition=str(function)
 			))
 		return function_list
 	except FileNotFoundError:
 		raise FunctionDefError('Function definition file not found.')
+	except ValidationError:
+		raise FunctionDefError('Unsupported argument type for parameter')
 	except json.JSONDecodeError:
 		raise FunctionDefError('Function definition file contains invalid JSON.')
 	except PermissionError:

@@ -1,6 +1,8 @@
+
 from argparse import ArgumentParser, Namespace
 
-def args_paser() -> Namespace:
+
+def args_parser() -> Namespace:
 	""" Initialize the arguments for the program and return them. """
 	parser = ArgumentParser(prog='python -m src',
 		description='A 42 project made by lulauren.')
