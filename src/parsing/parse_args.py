@@ -14,7 +14,7 @@ def args_parser() -> Namespace:
 
 	parser.add_argument('-i' ,'--input',
 		help='Path of the prompt (input) file.',
-		default='data/input/fucntion_calling_tests.json',
+		default='data/input/function_calling_tests.json',
 		required=False)
 
 	parser.add_argument('-o' ,'--output',
