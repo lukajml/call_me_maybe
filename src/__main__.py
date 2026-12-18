@@ -1,6 +1,7 @@
 
-from llm_sdk import Small_LLM_Model
 from typing import Any
+
+from llm_sdk import Small_LLM_Model
 from src.parsing.functions_def import FunctionDefError
 from src.parsing.prompts import PromptFileError
 from src.vocab import encode_context_prompt, get_context_prompt, get_vocab_file
