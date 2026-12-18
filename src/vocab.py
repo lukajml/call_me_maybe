@@ -3,7 +3,7 @@ from json import load
 from string import printable
 
 from llm_sdk import Small_LLM_Model
-from parsing import FunctionDefinition
+from .parsing import FunctionDefinition
 
 
 def get_vocab_file(model: Small_LLM_Model) -> dict[str, int]:
@@ -39,3 +39,6 @@ def get_context_prompt(user_prompt: str, ft_definitions_file: list[
 def encode_context_prompt(model: Small_LLM_Model, context_prompt: str) -> list[int]:
 	encoded_prompt: list[int] = model.encode(context_prompt)[0].tolist()
 	return encoded_prompt
+
+def get_ai_context(model, encoded_context, vocab_file, functions_definition):
+	pass
