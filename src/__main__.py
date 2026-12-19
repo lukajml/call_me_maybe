@@ -2,18 +2,20 @@
 from typing import Any
 
 from llm_sdk import Small_LLM_Model
-from src.model_output import get_function_call
-from src.parsing.functions_def import FunctionDefError
-from src.parsing.prompts import PromptFileError
-from src.vocab import (
-	encode_context_prompt,
-	get_ai_context,
-	get_context_prompt,
-	get_vocab_file,
-)
+from src.generation import generate_ai_response
+from src.parsing.functions_definition import FunctionDefError
+from src.parsing.prompt_file import PromptFileError
+from src.prompt import get_context_prompt
+from src.tokenizer import encode_context_prompt
+from src.vocab import get_vocab_file
 
 from .output import OutputFileError, generate_output
-from .parsing import args_parser, get_functions_definition, get_prompts
+from .parsing import (
+	args_parser,
+	get_function_call,
+	get_functions_definition,
+	get_prompts,
+)
 
 
 def main():
@@ -33,7 +35,7 @@ def main():
 
 			encoded_context = encode_context_prompt(model, context_prompt)
 
-			result = get_function_call(get_ai_context(model, encoded_context, vocab_file, functions_definition), user_prompt.prompt)
+			result = get_function_call(generate_ai_response(model, encoded_context, vocab_file, functions_definition), user_prompt.prompt)
 			if result is not None:
 				output.append(result)
 			else:
