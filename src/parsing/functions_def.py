@@ -46,6 +46,8 @@ def get_functions_definition(
 				full_definition=str(function)
 			))
 		return function_list
+	except FunctionDefError:
+		raise
 	except FileNotFoundError:
 		raise FunctionDefError('Function definition file not found.')
 	except ValidationError:

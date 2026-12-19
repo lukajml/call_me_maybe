@@ -26,7 +26,7 @@ def get_prompts(prompt_file_path: str) -> list[Prompt]:
 	except FileNotFoundError:
 		raise PromptFileError('Prompt file not found.')
 	except json.JSONDecodeError:
-		raise PromptFileError('Prompt file conatains inavalid JSON.')
+		raise PromptFileError('Prompt file contains inavalid JSON.')
 	except PermissionError:
 		raise PromptFileError('No permission to access the prompt file.')
 	except Exception:

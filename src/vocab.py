@@ -2,6 +2,8 @@
 from json import load
 from string import printable
 
+import numpy as np
+
 from llm_sdk import Small_LLM_Model
 
 from .parsing import FunctionDefinition
@@ -19,7 +21,7 @@ def get_vocab_file(model: Small_LLM_Model) -> dict[str, int]:
 	return {key.replace("Ġ", " "): value for key, value in vocab_file.items()
 		if key and all(char in printable + "Ġ" for char in key)}
 
-def get_context_prompt(user_prompt: str, ft_definitions_file: list[
+def get_context_prompt(user_prompt: str, definitions_file: list[
 		FunctionDefinition]) -> str:
 	"""return the complete context prompt with the current user prompt"""
 	return (
@@ -33,7 +35,7 @@ def get_context_prompt(user_prompt: str, ft_definitions_file: list[
 		"of the correct types from the prompt, do NOT include anything about "
 		"the return, I don't need the return type, nor a return value. Stop "
 		"when you have the function name, and the parameter(s) values.\n"
-		f"### Functions:\n {"".join(func.model_dump_json() for func in ft_definitions_file)}\n"
+		f"### Functions:\n {"".join(func.model_dump_json() for func in definitions_file)}\n"
 		f"### Prompt: {user_prompt}\n\n"
 		"### Assistant output: \n")
 
@@ -41,5 +43,13 @@ def encode_context_prompt(model: Small_LLM_Model, context_prompt: str) -> list[i
 	encoded_prompt: list[int] = model.encode(context_prompt)[0].tolist()
 	return encoded_prompt
 
-def get_ai_context(model, encoded_context, vocab_file, functions_definition):
-	pass
+def get_ai_context(model: Small_LLM_Model, encoded_context: str, vocab_file, functions_definition):
+	context = list(encoded_context)
+	for _ in range(200):
+		logits = model.get_logits_from_input_ids(context)
+		best_id = np.argmax(logits).item()
+		context.append(best_id)
+		generated_text = model.decode(context[len(encoded_context):])
+		if "{" in generated_text and generated_text.count("{") == generated_text.count("}"):
+			break
+	return model.decode(context[len(encoded_context):])
