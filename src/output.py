@@ -8,8 +8,7 @@ class OutputFileError(Exception):
     """ Output file error. """
 
 
-def generate_output(results: list[Any], output_path: str) -> None:
-    # any for now but later pydantic basemodel with {prompt, name, parameters}
+def generate_output(results: list[dict[str, Any]], output_path: str) -> None:
     try:
         path = Path(output_path)
         path.parent.mkdir(parents=True, exist_ok=True)

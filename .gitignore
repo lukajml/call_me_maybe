@@ -1,5 +1,5 @@
 __pycache__
 .venv/
-en.subject-2.pdf
 .ruff_cache
-TODO.md
+data/output/
+.mypy_cache/

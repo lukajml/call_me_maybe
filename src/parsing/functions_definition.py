@@ -26,9 +26,6 @@ class FunctionDefinition(BaseModel):
                 raise FunctionDefError(
                     f'Unsupported argument type for parameter {key}')
         return params
-        # make the dict a tuple, to iterate on it to loop right, have a
-        # current_param, mode=before, when current_param == len(param)
-        # we looped successfully
 
 
 def get_functions_definition(
