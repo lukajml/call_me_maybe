@@ -8,12 +8,12 @@ dependencies = [
 	"pydantic",
 	"llm-sdk",
 	"accelerate",
-	"flake8",
-	"mypy",
+	"fire",
 	]
 
 [tool.uv.sources]
 llm-sdk = { path = "./llm_sdk" }
+moulinette = { path = "./moulinette" }
 
 [tool.mypy]
 plugins = ['pydantic.mypy']
