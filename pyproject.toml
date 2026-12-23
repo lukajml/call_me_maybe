@@ -20,10 +20,6 @@ dev = [
 [tool.uv.sources]
 llm-sdk = { path = "./llm_sdk" }
 
-[tool.mypy]
-plugins = ['pydantic.mypy']
-exclude = ['data']
-
 [[tool.mypy.overrides]]
 module = ["llm_sdk", "llm_sdk.*"]
 disallow_untyped_calls = false
